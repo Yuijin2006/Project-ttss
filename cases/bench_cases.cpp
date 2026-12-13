@@ -69,13 +69,13 @@ struct BenchRow {
 void printUsage(const char* prog) {
     std::cout
         << "Usage: " << prog << " [options]\n"
-        << "  Unified Benchmark Runner for Parallel Huffman Cases 1..4\n\n"
+        << "  Unified Benchmark Runner for Parallel Huffman Cases 1..3\n\n"
         << "Options:\n"
         << "  --data-dir <dir>     Dataset directory (default: data)\n"
         << "  --out-dir <dir>      Output directory for CSV/MD (default: results)\n"
         << "  --repeats <R>        Timed repeats per case after 1 warmup (default: 3)\n"
         << "  --threads <T>        OpenMP threads for parallel phases (default: max)\n"
-        << "  --block-kb <KB>      Block size in KiB for Cases 2A..4 (default: 256)\n"
+        << "  --block-kb <KB>      Block size in KiB for Cases 2A..3 (default: 256)\n"
         << "  --smoke              Run in-memory 1 MiB smoke check (1 repeat, no disk output)\n"
         << "  -h, --help           Show this help message\n";
 }
@@ -411,7 +411,7 @@ int main(int argc, char** argv) {
                 std::cerr << "SMOKE TEST FAILED: CRC/buffer verification failed!\n";
                 return 1;
             }
-            std::cout << "SMOKE TEST PASSED (all 5 cases CRC32 + byte-exact match)!\n";
+            std::cout << "SMOKE TEST PASSED (all 4 cases CRC32 + byte-exact match)!\n";
             return 0;
         }
 

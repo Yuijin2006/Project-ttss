@@ -44,7 +44,7 @@ inline void encodeGlobalBlocksSeq(
         for (size_t i = 0; i < len; ++i) {
             const CodeEntry& ce = codes[blk[i]];
             bw.writeBitsFast(ce.code, ce.len);
-            if (tmpBuf.size() > len) {
+            if ((i & 4095u) == 4095u && tmpBuf.size() > len) {
                 fallbackRaw = true;
                 break;
             }
@@ -285,7 +285,7 @@ inline void encodeGlobalParallel(
             for (size_t i = 0; i < len; ++i) {
                 const CodeEntry& ce = codes[blk[i]];
                 bw.writeBitsFast(ce.code, ce.len);
-                if (buf.size() > len) {
+                if ((i & 4095u) == 4095u && buf.size() > len) {
                     fallbackRaw = true;
                     break;
                 }
